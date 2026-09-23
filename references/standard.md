@@ -13,7 +13,7 @@ excalidraw-canvas describe
 excalidraw-canvas export --out diagram.excalidraw
 ```
 
-`import --replace` 会替换**当前服务画布**，应先确认它是本次任务使用的画布；若原画布中还有其他工作，先保存那份工作的快照。导入目标文件后，再为目标图保存 `before-edit` 快照。只有确定可以清空该画布时才使用 `clear --yes`。CLI 的 `add` / `apply` 可批量创建元素，`get` / `query` / `update` 可按 ID 编辑；不用从零重画已有图。
+`import --replace` 会替换**当前服务画布**。先运行 `status`：已有无关元素或其他浏览器客户端时，改用独立的 `EXPRESS_SERVER_URL` / 专用画布与后台渲染页面。不要为测试占用正在使用的画布。无法隔离时，先保存当前场景快照，完成预览后立即恢复，并确认恢复的元素数；这只是隔离不可用时的退路。导入目标文件后，再为目标图保存 `before-edit` 快照。只有确定可以清空该画布时才使用 `clear --yes`。CLI 的 `add` / `apply` 可批量创建元素，`get` / `query` / `update` 可按 ID 编辑；不用从零重画已有图。
 
 同一套 CLI 还支持 `delete <id>`、`arrange align|distribute|group|ungroup|lock|unlock|duplicate --ids ...`、`snapshot restore <name>`，以及 `mermaid <diagram.mmd>`。用户给出 Mermaid 时可以先转换，再调整布局；转换和截图通常都要有渲染页面。具体参数以本机 `excalidraw-canvas help <command>` 为准。
 
