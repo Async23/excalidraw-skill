@@ -3,49 +3,52 @@
 [![License: MIT](https://img.shields.io/github/license/Async23/excalidraw-skill?style=flat-square)](LICENSE)
 [![Format: .excalidraw & .excalidraw.md](https://img.shields.io/badge/Format-.excalidraw%20%7C%20.excalidraw.md-5B7F60?style=flat-square)](SKILL.md)
 
-一个同时处理标准 `.excalidraw` 和 Obsidian Excalidraw `.excalidraw.md` 的个人 agent skill。它把内容组织、按真实文字测量方框、预览、保存后回读与插件渲染检查放在同一个流程中，并记录了作者在 Obsidian 图中反复使用的视觉习惯。
+**English** · [简体中文](README_CN.md)
 
-## 渲染示例
+An Agent Skill for generating, editing, and verifying both standard `.excalidraw` files and Obsidian Excalidraw (`.excalidraw.md`) diagrams in a unified workflow. It combines layout planning, measured text-box sizing, visual previewing, post-save readback, and Obsidian plugin render verification with a consistent engineering diagram aesthetic.
 
-以下示例均遵循本 skill 的默认风格规范（直角矩形 `roundness: null`、按内容实测留白、实心三角箭头、`fontFamily: 2` 与低饱和语义配色），保存为可继续编辑的原生 `.excalidraw` 场景并完成保存后回读与渲染核验。
+## Rendered Examples
 
-**事件驱动订单流水线架构（标准 `.excalidraw`）**
+Both examples below follow this skill's default visual conventions (sharp-cornered rectangles `roundness: null`, measured text padding, solid triangle arrowheads `endArrowhead: "triangle"`, `fontFamily: 2`, and low-saturation semantic palettes), saved as native editable `.excalidraw` scenes and verified after writeback.
 
-![事件驱动订单流水线架构示例](docs/assets/example-architecture.png)
+**Event-Driven Order Pipeline Architecture (standard `.excalidraw`)**
 
-> 源文件：[docs/assets/example-architecture.excalidraw](docs/assets/example-architecture.excalidraw)
+![Event-driven order pipeline architecture example](docs/assets/example-architecture.png)
 
-**双格式绘图与校验流程（中英混排示例）**
+> Scene source: [`docs/assets/example-architecture.excalidraw`](docs/assets/example-architecture.excalidraw)
 
-![Excalidraw Skill 双格式绘图与校验流程](docs/assets/example-workflow.png)
+**Dual-Format Diagramming & Verification Workflow (bilingual CJK/English layout)**
 
-> 源文件：[docs/assets/example-workflow.excalidraw](docs/assets/example-workflow.excalidraw)
+![Dual-format Excalidraw authoring and verification workflow](docs/assets/example-workflow.png)
 
-## 定位与依赖
+> Scene source: [`docs/assets/example-workflow.excalidraw`](docs/assets/example-workflow.excalidraw)
 
-本仓库是 skill 文档，不捆绑绘图服务，也不要求同时安装其他 Excalidraw skill。标准画布可使用环境中已有的 Excalidraw MCP，或 [`mcp-excalidraw-server`](https://github.com/yctimlin/mcp_excalidraw) 的 `excalidraw-canvas` CLI。Obsidian 分支需要 [Obsidian Excalidraw 插件](https://github.com/zsviczian/obsidian-excalidraw-plugin)；可用时借助官方 Obsidian CLI 与插件的脚本 API。
+## Scope & Dependencies
 
-## 安装
+This repository ships the skill specification and style references (`SKILL.md` + `references/`); it does not bundle a drawing backend or require another Excalidraw skill.
 
-将本仓库克隆到本地，再让 agent 的 skill 目录只保留一个指向它的 `excalidraw-skill` 入口。例如：
+- **Standard `.excalidraw` canvas**: works with an installed Excalidraw MCP server or the `excalidraw-canvas` CLI from [`mcp-excalidraw-server`](https://github.com/yctimlin/mcp_excalidraw).
+- **Obsidian `.excalidraw.md` branch**: uses the [Obsidian Excalidraw plugin](https://github.com/zsviczian/obsidian-excalidraw-plugin), paired with the official Obsidian CLI and plugin scripting API when available.
+
+## Installation
+
+Clone this repository locally and point a single `excalidraw-skill` symlink in your agent skills directory to it:
 
 ```sh
 git clone https://github.com/Async23/excalidraw-skill.git ~/skills/excalidraw-skill
 ln -s ~/skills/excalidraw-skill ~/.agents/skills/excalidraw-skill
 ```
 
-如果入口已经存在，先确认其内容和版本，再替换；不要直接运行上面的 `ln -s` 覆盖它。agent 需要重载 skill 目录时，重新启动会话。
+If `~/.agents/skills/excalidraw-skill` already exists, inspect its contents before replacing it rather than overwriting blindly. Restart your coding agent session if it caches skill discovery at startup.
 
-## 使用
+## Usage
 
-直接说“画一张标准 Excalidraw 的系统流程图”或“把这张图画到 Obsidian 的 `.excalidraw.md`”。也可以给定现有文件并要求修改。skill 会按目标格式读取对应参考文件；如果同一张图要两种格式，可以分别保存并分别验证。
+Prompt your agent with requests such as *"Draw a standard `.excalidraw` system architecture flow"* or *"Render this state machine into an Obsidian `.excalidraw.md` note"*, or pass an existing file path to revise. The skill selects the matching format workflow automatically; if you request both formats for the same diagram, it saves and verifies each output independently.
 
-默认视觉参数来自作者已完成的 Obsidian 图，见 [风格参考](references/style.md)。它们是缺少更近参照时的起点；已有图的结构和视觉语言优先。
+Default visual conventions are documented in [`references/style.md`](references/style.md) and serve as baseline defaults whenever an existing diagram's visual language does not already take precedence.
 
-## 来源
+## Attribution & License
 
-本 skill 的流程和风格总结自作者本机 Codex 画图记录。它未复制上游 skill 文档，也未收录私人笔记内容。上面的绘图服务与 Obsidian 插件各自属于其项目；本仓库只提供 agent 工作流程。
+Workflow rules and layout defaults are distilled from real diagramming sessions without copying upstream skill prompts or private vault notes. External MCP servers and Obsidian plugins belong to their respective authors.
 
-## 许可
-
-MIT，见 [LICENSE](LICENSE)。
+Released under the [MIT License](LICENSE).
