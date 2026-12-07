@@ -9,7 +9,7 @@ An Agent Skill for generating, editing, and verifying both standard `.excalidraw
 
 ## Rendered Examples
 
-Both examples below follow this skill's default visual conventions (sharp-cornered rectangles `roundness: null`, measured text padding, solid triangle arrowheads `endArrowhead: "triangle"`, `fontFamily: 2`, and low-saturation semantic palettes), saved as native editable `.excalidraw` scenes and verified after writeback.
+Both examples below use the sharp-cornered variant (`roundness: null`, measured text padding, solid triangle arrowheads `endArrowhead: "triangle"`, `fontFamily: 2`, and low-saturation semantic palettes), saved as native editable `.excalidraw` scenes and verified after writeback. See [`references/style.md`](references/style.md) for current defaults (including rounded rectangles, non-elbowed straight/smooth-curved arrows, and light/dark adaptive palettes).
 
 **Event-Driven Order Pipeline Architecture (standard `.excalidraw`)**
 
